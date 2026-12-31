@@ -7,8 +7,10 @@
 
 [![Mafe.Localization.Xamarin downloads](https://img.shields.io/nuget/dt/Mafe.Localization.Xamarin?style=flat-square&label=Mafe.Localization.Xamarin%20downloads)](https://www.nuget.org/packages/Mafe.Localization.Xamarin)
 
-> ⚠️ **Deprecated.** 4.0.0 is the **last release** of this package: Xamarin.Forms has been out of support since
-> May 1, 2024. Migrate to .NET MAUI and [Mafesoft.Localization.Maui](https://www.nuget.org/packages/Mafesoft.Localization.Maui).
+> ⚠️ **Deprecated.** Xamarin.Forms has been out of support since May 1, 2024. This package is still published
+> with the other `Mafesoft.Localization*` packages, with the same 4.x version, only to keep the versions aligned;
+> it gets no new features. Migrate to .NET MAUI and
+> [Mafesoft.Localization.Maui](https://www.nuget.org/packages/Mafesoft.Localization.Maui).
 
 Xamarin.Forms extension of [Mafesoft.Localization](https://www.nuget.org/packages/Mafesoft.Localization).
 

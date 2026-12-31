@@ -4,11 +4,11 @@
 
 | Version | Supported |
 | ------- | --------- |
-| 4.0.x (`Mafesoft.Localization*`) | :white_check_mark: |
+| 4.x (`Mafesoft.Localization*`) | :white_check_mark: |
 | < 4.0 (`Mafe.Localization*`) | :x: |
 
-`Mafesoft.Localization.Xamarin` 4.0.x is deprecated: Xamarin.Forms is out of support, so its security
-problems may not be fixed. Migrate to `Mafesoft.Localization.Maui`.
+`Mafesoft.Localization.Xamarin` is deprecated: Xamarin.Forms is out of support, so the security problems of
+Xamarin.Forms itself cannot be fixed by this package. Migrate to `Mafesoft.Localization.Maui`.
 
 ## Reporting a Vulnerability
 

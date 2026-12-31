@@ -50,6 +50,7 @@ If Mafesoft.Localization is useful to you, consider [supporting the project](#su
 - [Legacy: Xamarin.Forms](#legacy-xamarinforms)
 - [Build and test](#build-and-test)
 - [Contributing](#contributing)
+- [Support](#support)
 - [License](#license)
 
 ## Why Localization
@@ -947,7 +948,7 @@ NuGet.org and point to the new `Mafesoft.*` packages.
 | `Mafe.Localization.Mvc` | `Mafesoft.Localization.Mvc` |
 | `Mafe.Localization.Blazor` | `Mafesoft.Localization.Blazor` |
 | **`Mafe.Localization.Windows`** | **`Mafesoft.Localization.Wpf`** |
-| `Mafe.Localization.Xamarin` | `Mafesoft.Localization.Xamarin` (last release, deprecated) |
+| `Mafe.Localization.Xamarin` | `Mafesoft.Localization.Xamarin` (deprecated, see [Legacy](#legacy-xamarinforms)) |
 
 **2. Namespaces** (in Razor, update `_ViewImports.cshtml` and `_Imports.razor` too)
 
@@ -1004,9 +1005,10 @@ The full list of changes is in the [CHANGELOG](CHANGELOG.md).
 
 ## Legacy: Xamarin.Forms
 
-> ⚠️ `Mafesoft.Localization.Xamarin` 4.0.0 is the **last release** of the Xamarin package and it is **deprecated**:
-> Xamarin.Forms has been out of support since May 1, 2024. It will receive no further updates or fixes.
-> Use it only to align with the `Mafesoft.*` packages while you migrate to .NET MAUI.
+> ⚠️ Xamarin.Forms has been out of support since May 1, 2024. `Mafesoft.Localization.Xamarin` is **deprecated**:
+> it is still published with the other packages, with the same 4.x version (4.0.0 to 4.4.0), only to keep the
+> versions aligned; its own code gets no new features (for example `{culture:FlowDirection}` is only in the WPF and MAUI packages).
+> Use it only while you migrate to .NET MAUI.
 
 It works like the MAUI package (`LocalizationManager.Init(...)` at startup, then `{culture:Translate ...}` in XAML with
 `xmlns:culture="clr-namespace:Mafesoft.Localization.Xamarin;assembly=Mafesoft.Localization.Xamarin"`).
@@ -1047,7 +1049,7 @@ All the packages share one version, `<VersionPrefix>` in `src/Directory.Build.pr
 1. update `<VersionPrefix>` and the [CHANGELOG](CHANGELOG.md) (a `## [x.y.z] - date` section);
 2. push the tag `v<version>` (e.g. `v4.4.0`, or `v4.4.0-beta.1` for a prerelease).
 
-The `NuGet` workflow (`.github/workflows/nuget.yml`) runs only for `v*` tags: it fails if the tag does not match `<VersionPrefix>`, then tests,
+The `NuGet` workflow (`.github/workflows/nuget.yml`) runs for `v*` tags and manual runs: it fails if the tag does not match `<VersionPrefix>`, then tests,
 packs and publishes all the packages with the same version, and creates the GitHub Release of the tag with the packages
 attached and the notes of the matching CHANGELOG section. A release created by hand on GitHub works too: the workflow
 attaches the packages to it. Merging to `main` publishes nothing. A manual run of the workflow (`workflow_dispatch`)
